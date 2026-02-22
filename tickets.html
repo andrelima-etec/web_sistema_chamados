@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tickets • Sistema de Chamados</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <div class="container">
+    <div class="nav">
+      <div class="brand">
+        <span class="badge">TICKETS</span>
+        <span>Sistema de Chamados</span>
+      </div>
+      <div class="actions">
+        <span class="kbd" data-user>Carregando...</span>
+        <a class="btn small" href="register.html">Cadastrar usuário</a>
+        <button class="btn small danger" onclick="logout()">Sair</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Chamados</h2>
+        <p>Clientes veem apenas os próprios chamados. Atendentes/Admin veem todos.</p>
+
+        <div class="row" style="align-items:end">
+          <div>
+            <div class="label">Filtrar por status</div>
+            <select id="statusFilter">
+              <option value="">Todos</option>
+              <option value="A">A • Aberto</option>
+              <option value="E">E • Em andamento</option>
+              <option value="F">F • Fechado</option>
+            </select>
+          </div>
+          <div>
+            <button id="btnRefresh" class="btn">Atualizar lista</button>
+          </div>
+        </div>
+
+        <hr>
+
+        <table class="table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Status</th>
+              <th>Assunto</th>
+              <th>Atendente</th>
+              <th>Atualizado</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="ticketsBody">
+            <tr><td colspan="6">Carregando...</td></tr>
+          </tbody>
+        </table>
+
+        <hr>
+
+        <h2>Abrir novo chamado</h2>
+        <p>Ao criar o chamado, a <strong>descrição</strong> vira a primeira mensagem.</p>
+
+        <form id="createTicketForm" class="form">
+          <div>
+            <div class="label">Assunto</div>
+            <input id="assunto" class="input" placeholder="Ex.: Erro ao acessar o sistema" required>
+          </div>
+          <div>
+            <div class="label">Descrição</div>
+            <textarea id="descricao" placeholder="Descreva o problema com detalhes..." required></textarea>
+          </div>
+          <button class="btn primary" type="submit">Criar chamado</button>
+        </form>
+
+        <div id="notice" class="notice"></div>
+
+        <div class="footer">
+          Rotas: <span class="kbd">GET /chamados</span>, <span class="kbd">POST /chamados</span>
+        </div>
+      </div>
+
+      <div id="detailCard" class="card" style="display:none">
+        <h2 id="detailTitle">Chamado</h2>
+        <div id="detailMeta" class="footer"></div>
+
+        <hr>
+
+        <div id="staffActions" style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:10px">
+          <button id="btnAssumir" class="btn small">Assumir</button>
+
+          <div style="flex:1; min-width: 180px">
+            <div class="label">Status</div>
+            <select id="statusSelect"></select>
+          </div>
+
+          <button id="btnUpdateStatus" class="btn small">Atualizar status</button>
+        </div>
+
+        <h2>Mensagens</h2>
+        <div id="messagesWrap" class="split"></div>
+
+        <hr>
+
+        <form id="msgForm" class="form">
+          <div class="label">Nova mensagem</div>
+          <textarea id="msgText" placeholder="Digite sua resposta..."></textarea>
+          <button class="btn primary" type="submit">Enviar</button>
+        </form>
+
+        <div class="footer">
+          Rotas: <span class="kbd">GET /chamados/:id</span>, <span class="kbd">POST /chamados/:id/mensagens</span>,
+          <span class="kbd">PATCH /chamados/:id/status</span>, <span class="kbd">PATCH /chamados/:id/assumir</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/tickets.js"></script>
+</body>
+</html>

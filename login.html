@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login • Sistema de Chamados</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <div class="container">
+    <div class="nav">
+      <div class="brand">
+        <span class="badge">API</span>
+        <span>Sistema de Chamados</span>
+      </div>
+      <div class="actions">
+        <a class="btn small" href="register.html">Criar conta</a>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Entrar</h2>
+        <p>Use seu e-mail e senha para acessar os chamados.</p>
+
+        <form id="loginForm" class="form">
+          <div>
+            <div class="label">URL da API</div>
+            <input id="apiBaseUrl" class="input" placeholder="http://localhost:3000">
+            <div class="footer">Dica: se a API estiver em outra máquina, troque aqui. O valor fica salvo no navegador.</div>
+          </div>
+
+          <div class="row">
+            <div>
+              <div class="label">E-mail</div>
+              <input id="email" class="input" type="email" autocomplete="username" required>
+            </div>
+            <div>
+              <div class="label">Senha</div>
+              <input id="senha" class="input" type="password" autocomplete="current-password" required>
+            </div>
+          </div>
+
+          <button class="btn primary" type="submit">Entrar</button>
+          <div id="notice" class="notice"></div>
+        </form>
+
+        <div class="footer">
+          Rotas usadas: <span class="kbd">POST /login</span> e <span class="kbd">GET /me</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Primeira vez aqui?</h2>
+        <p>Crie uma conta de <strong>cliente</strong>. Se você estiver logado como <strong>ADMINISTRADOR</strong>, poderá cadastrar atendentes também.</p>
+        <hr>
+        <a class="btn" href="register.html">Ir para cadastro</a>
+        <div class="footer">
+          Se você cadastrou o ADMIN no banco, faça login com ele para criar atendentes.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/login.js"></script>
+</body>
+</html>

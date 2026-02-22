@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cadastro • Sistema de Chamados</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <div class="container">
+    <div class="nav">
+      <div class="brand">
+        <span class="badge">WEB</span>
+        <span>Sistema de Chamados</span>
+      </div>
+      <div class="actions">
+        <a class="btn small" href="login.html">Voltar ao login</a>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Criar usuário</h2>
+        <p>Por padrão, o cadastro cria um usuário do tipo <strong>CLIENTE</strong>. Se você estiver logado como <strong>ADMINISTRADOR</strong>, poderá escolher o perfil.</p>
+
+        <form id="registerForm" class="form">
+          <div class="row">
+            <div>
+              <div class="label">Nome</div>
+              <input id="nome" class="input" required>
+            </div>
+            <div>
+              <div class="label">E-mail</div>
+              <input id="email" class="input" type="email" required>
+            </div>
+          </div>
+
+          <div class="row">
+            <div>
+              <div class="label">Senha (mín. 6 caracteres)</div>
+              <input id="senha" class="input" type="password" required>
+            </div>
+            <div id="roleWrap" style="display:none">
+              <div class="label">Perfil</div>
+              <select id="role">
+                <option value="CLIENTE">CLIENTE</option>
+                <option value="ATENDENTE">ATENDENTE</option>
+                <option value="ADMINISTRADOR">ADMINISTRADOR</option>
+              </select>
+              <div class="footer">Somente ADMINISTRADOR consegue cadastrar ATENDENTE/ADMIN (se a API permitir).</div>
+            </div>
+          </div>
+
+          <button class="btn primary" type="submit">Cadastrar</button>
+          <div id="notice" class="notice"></div>
+        </form>
+
+        <div class="footer">
+          Rota usada: <span class="kbd">POST /usuarios</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Dica didática</h2>
+        <p>Você pode criar um cliente e depois fazer login para abrir chamados.</p>
+        <hr>
+        <p>Se quiser cadastrar atendentes, faça login com um usuário ADMIN e volte nesta tela.</p>
+        <div class="footer">
+          Observação: se sua API estiver bloqueando criação de role, mantenha apenas CLIENTE aqui.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/register.js"></script>
+</body>
+</html>
